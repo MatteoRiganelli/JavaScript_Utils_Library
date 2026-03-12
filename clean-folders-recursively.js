@@ -15,10 +15,7 @@ else
 {
     const folderPath = process.argv[2];
     console.log('searching files to clean...');
-    // Example
     const matches = findFoldersRecursive(folderPath);
-    //console.log(matches);
-
 }
 
 
@@ -46,4 +43,5 @@ function findFoldersRecursive(startPath, results = []) {
 
     return results;
 }
+
 

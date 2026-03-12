@@ -3,9 +3,6 @@
 const fs = require('fs');
 const path = require('path');
 
-const filePath = '/users/john/documents/file.txt';
-
-
 
 if(process.argv.length === 2) {
     console.log(process.argv);
@@ -17,6 +14,7 @@ else
     const folderPath = process.argv[2];
     console.log('searching files to clean...');
     const matches = findFoldersRecursive(folderPath);
+    console.log(`Total folders deleted: ${matches.length}`);
 }
 
 
@@ -34,6 +32,7 @@ function findFoldersRecursive(startPath, results = []) {
             if (entry.name === 'bin' || entry.name === 'obj') {
                 fs.rmSync(fullPath, { recursive: true, force: true });
                 console.log("Deleted:", fullPath);
+                results.push(fullPath);
                 continue;
             }
 

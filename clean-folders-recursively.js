@@ -6,6 +6,7 @@ const path = require('path');
 const filePath = '/users/john/documents/file.txt';
 
 
+
 if(process.argv.length === 2) {
     console.log(process.argv);
     console.error("Error: Please provide a path as an argument.");
